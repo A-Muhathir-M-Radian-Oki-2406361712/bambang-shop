@@ -6,6 +6,8 @@ use bambangshop::Result;
 use crate::controller::{notification, product};
 use crate::model::subscriber::Subscriber;
 use crate::service::notification::NotificationService;
+use crate::model::product::Product;
+use crate::service::product::ProductService;
 
 #[post("/subscribe/<product_type>", data = "<subscriber>")]
 pub fn subscribe(product_type: &str, subscriber: Json<Subscriber>) -> Result<Created<Json<Subscriber>>> {
@@ -23,6 +25,14 @@ pub fn unsubscribe(product_type: &str, url: &str) -> Result<Json<Subscriber>> {
     };
 }
 
+#[post("/<id>/publish")]
+pub fn publish(id: usize) -> Result<Json<Product>> {
+    return match ProductService::publish(id) {
+        Ok(f) => Ok(Json::from(f)),
+        Err(e) => Err(e)
+    };
+}
+
 pub fn route_stage() -> AdHoc {
     return AdHoc::on_ignite("Initializing notification controller routes...", |rocket| async {
         rocket
@@ -30,6 +40,8 @@ pub fn route_stage() -> AdHoc {
             .mount("/notification", routes![notification::subscribe, notification::unsubscribe])
     });
 }
+
+
 
 
 
