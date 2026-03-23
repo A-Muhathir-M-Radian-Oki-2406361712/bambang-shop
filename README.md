@@ -77,7 +77,9 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
-
+1. Ya, kita butuh trait, karena untuk aplikasi yang baru berkembang, sangat memungkinkan untuk membutuhkan variasi dari beberapa objek level rendah yang kita buat (+ Mematuhi OCP). Incase di tugas ini, berkemungkinan ada penambahan variasi dari subscribernya sehingga lebih baik jika subscribernya dijadikan trait.
+2. Ya, karena untuk kasus ini penggunaan kedua struktur data menurut saya sudah tepat penggunaannya, Vec digunakan pada function list_all agar O(N) (udah paling cepet) dan sisanya ada penggunaan DashMap agar O(1).
+3. Ya, kita memerlukan DashMap yang thread safe untuk mengimpelement singleton pattern yang juga sudah digunakan pada program ini sehingga kita memerlukan keduanya.
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3
